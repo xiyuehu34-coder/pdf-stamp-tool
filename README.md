@@ -1,11 +1,5 @@
 ﻿# PDF盖章工具
 
+📥 工具下载：https://xiyuehu34-coder.github.io/pdf-stamp-tool/
+
 把合同专用章盖到任意 PDF 指定位置。绿色免安装，公章已内置。
-
-## 下载
-见右侧 Releases：下载 `PDF-Stamp-Tool.exe` 后直接双击运行。
-
-## 用法
-1. 打开 PDF
-2. 拖动公章到目标位置（滑条调大小）
-3. 导出盖章 PDF（不改原文件）
