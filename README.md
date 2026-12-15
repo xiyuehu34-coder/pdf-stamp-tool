@@ -1,5 +1,8 @@
-﻿# PDF盖章工具
+﻿# 国投办公小工具下载页
 
-📥 工具下载：https://xiyuehu34-coder.github.io/pdf-stamp-tool/
+GitHub Pages：https://xiyuehu34-coder.github.io/pdf-stamp-tool/
 
-把合同专用章盖到任意 PDF 指定位置。绿色免安装，公章已内置。
+## 当前工具
+
+1. **PDF 盖章工具** — [下载](https://github.com/xiyuehu34-coder/pdf-stamp-tool/releases/download/v1.0.0/PDF-Stamp-Tool.exe)
+2. **价格参照填写工具** — [下载](https://github.com/xiyuehu34-coder/pdf-stamp-tool/releases/download/price-fill-v1.0.0/Price-Fill-Tool.exe)
