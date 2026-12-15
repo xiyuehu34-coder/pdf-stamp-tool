@@ -13,6 +13,8 @@
       --orange-deep: #c66a22;
       --blue: #3b82c4;
       --blue-deep: #2a6499;
+      --card: #18201c;
+      --line: #2a3a33;
     }
     * { box-sizing: border-box; }
     body {
@@ -22,13 +24,13 @@
       background: radial-gradient(1000px 500px at 50% -8%, #1c3329 0%, var(--bg) 55%);
       color: var(--text);
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 32px 20px;
+      padding: 36px 20px 48px;
     }
     .wrap {
       width: 100%;
-      max-width: 720px;
+      max-width: 860px;
       text-align: center;
     }
     .badge {
@@ -54,11 +56,17 @@
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      align-items: stretch;
+      gap: 22px;
+      align-items: start;
     }
-    .card {
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dl {
       aspect-ratio: 1 / 1;
+      max-width: 100%;
       border-radius: 18px;
       padding: 22px 18px;
       display: flex;
@@ -69,59 +77,83 @@
       border: 1px solid rgba(255,255,255,.08);
       transition: transform .15s ease, filter .15s ease;
     }
-    .card:hover {
+    .dl:hover {
       transform: translateY(-3px);
       filter: brightness(1.05);
     }
-    .card.orange {
+    .dl.orange {
       background: linear-gradient(160deg, #f0a05a 0%, var(--orange) 45%, var(--orange-deep) 100%);
       color: #1a1208;
     }
-    .card.blue {
+    .dl.blue {
       background: linear-gradient(160deg, #6aa8e0 0%, var(--blue) 45%, var(--blue-deep) 100%);
       color: #071018;
     }
-    .card h2 {
+    .dl h2 {
       margin: 0 0 8px;
-      font-size: 20px;
+      font-size: 22px;
       line-height: 1.25;
     }
-    .card p {
+    .dl p {
       margin: 0;
       font-size: 13px;
       line-height: 1.55;
       opacity: .92;
       flex: 1;
     }
-    .card .btn {
+    .dl .btn {
       display: block;
       margin-top: 14px;
-      padding: 11px 12px;
+      padding: 12px;
       text-align: center;
       text-decoration: none;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       background: rgba(255,255,255,.92);
-      color: inherit;
     }
-    .card.orange .btn { color: var(--orange-deep); }
-    .card.blue .btn { color: var(--blue-deep); }
-    .card .btn:hover { background: #fff; }
+    .dl.orange .btn { color: var(--orange-deep); }
+    .dl.blue .btn { color: var(--blue-deep); }
+    .dl .btn:hover { background: #fff; }
+
+    .demo {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: left;
+    }
+    .demo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #111;
+    }
+    .demo .cap {
+      padding: 12px 14px 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .demo .cap strong {
+      display: block;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
     .hint {
-      margin-top: 18px;
+      margin-top: 22px;
       font-size: 12px;
       color: #6b7c74;
       line-height: 1.55;
     }
     .foot {
-      margin-top: 14px;
+      margin-top: 10px;
       font-size: 12px;
       color: #5a6b63;
     }
-    @media (max-width: 560px) {
-      .grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
-      .card { aspect-ratio: 1 / 1; }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
     }
   </style>
 </head>
@@ -132,30 +164,46 @@
     <p class="lead">绿色免安装 · 下载后双击即可用</p>
 
     <div class="grid">
-      <div class="card orange">
-        <div>
-          <h2>PDF 盖章工具</h2>
-          <p>把合同专用章盖到任意 PDF 指定位置。预览拖动定位，公章已内置。</p>
+      <div class="col">
+        <div class="dl orange">
+          <div>
+            <h2>PDF 盖章工具</h2>
+            <p>把合同专用章盖到任意 PDF 指定位置。预览拖动定位，公章已内置。</p>
+          </div>
+          <a class="btn" href="https://github.com/xiyuehu34-coder/pdf-stamp-tool/releases/download/v1.0.0/PDF-Stamp-Tool.exe">
+            下载（约 42MB）
+          </a>
         </div>
-        <a class="btn" href="https://github.com/xiyuehu34-coder/pdf-stamp-tool/releases/download/v1.0.0/PDF-Stamp-Tool.exe">
-          下载（约 42MB）
-        </a>
+        <div class="demo">
+          <img src="demo-pdf-stamp.gif" alt="PDF盖章工具使用演示" />
+          <div class="cap">
+            <strong>使用方法</strong>
+            ① 打开要盖章的 PDF　② 拖动公章到目标位置（可调大小）　③ 导出盖章 PDF（不改原文件）。若 Windows 拦截：更多信息 → 仍要运行。
+          </div>
+        </div>
       </div>
 
-      <div class="card blue">
-        <div>
-          <h2>价格参照填写</h2>
-          <p>左去年参照，右今年待填。对照填价、可打折，导出与右侧同格式。</p>
+      <div class="col">
+        <div class="dl blue">
+          <div>
+            <h2>价格参照填写</h2>
+            <p>左去年参照，右今年待填。对照填价、可打折，导出与右侧同格式。</p>
+          </div>
+          <a class="btn" href="https://github.com/xiyuehu34-coder/pdf-stamp-tool/releases/download/price-fill-v1.0.0/Price-Fill-Tool.exe">
+            下载（约 42MB）
+          </a>
         </div>
-        <a class="btn" href="https://github.com/xiyuehu34-coder/pdf-stamp-tool/releases/download/price-fill-v1.0.0/Price-Fill-Tool.exe">
-          下载（约 42MB）
-        </a>
+        <div class="demo">
+          <img src="demo-price-fill.gif" alt="价格参照填写工具使用演示" />
+          <div class="cap">
+            <strong>使用方法</strong>
+            ① 左放去年参照，右放今年待填 Excel　② 点选右行，左侧按名称筛选　③ 选左行一键填入（可打折）　④ 导出右侧文件（xls/xlsx 同格式，并打开所在目录）。
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="hint">
-      Windows 若拦截：更多信息 → 仍要运行
-    </div>
+    <div class="hint">Windows 若拦截：更多信息 → 仍要运行</div>
     <div class="foot">湖北国投计量 · 持续更新</div>
   </div>
 </body>
