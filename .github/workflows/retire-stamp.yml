@@ -1,0 +1,28 @@
+name: Retire embedded-seal builds
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/retire-stamp.yml']
+permissions:
+  contents: write
+jobs:
+  retire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove only identified stamp assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          api="repos/$GITHUB_REPOSITORY/releases"
+          test "$(gh api "$api/tags/v1.0.0" --jq .id)" = "481370737"
+          retire() {
+            if gh api "$api/481370737/assets" | jq -e --argjson id "$1" --arg digest "$2" 'any(.[]; .id == $id and .digest == $digest)' >/dev/null; then
+              gh api -X DELETE "$api/assets/$1"
+            fi
+          }
+          retire 884343336 sha256:79e06a8c50fab0a8089fee9b09e6cc5f074bed2085600dd18307b562eb002fc8
+          retire 878846961 sha256:13c13140f55395808aaf27ddbf48e54a6c4410fff2755821dcebae8e10c07eb3
+          retire 883924055 sha256:d75036f03468235077f30fa1bf1eb933940de8219103b90f20a438c7ef39202c
+          gh api "$api/481370737/assets" | jq -e 'all(.[]; .id != 884343336 and .id != 878846961 and .id != 883924055)'
+          gh api -X PATCH "$api/481370737" -f body='旧版已停用，请删除旧程序。新版不内置印章。' --silent
