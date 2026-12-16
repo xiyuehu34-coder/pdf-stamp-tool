@@ -1,0 +1,34 @@
+name: Publish verified no-seal executable
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-noseal.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Assemble and verify exact build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir chunks
+          fetch_part() {
+            for attempt in {1..12}; do
+              if gh api "repos/$GITHUB_REPOSITORY/git/blobs/$1" --jq .content | base64 -d > "chunks/$1" && [ "$(git hash-object "chunks/$1")" = "$1" ]; then return 0; fi
+              sleep 10
+            done
+            return 1
+          }
+          export -f fetch_part
+          echo 'f24388b58126dcd49cac949272df7d26e21d4422 f6b60279422a9d2a1628e263b69aa8d7267417ce 2202f5384b5e8da8d2674ece690a0e462a6c20e7 570172898332be011e229033059314628da9c2b3 9521336bb3e7bba2054be751ad04bb9bd2b56779 f684d1685135dba614841648bae5f546573438f8 ee082d86acad79117c312a40f2b62871da843a44 f337ac0861f2d815b891d86da6628159bf932506' | tr ' ' '\n' > parts
+          xargs -n1 -P4 bash -eo pipefail -c 'fetch_part "$1"' _ < parts
+          while read -r part; do cat "chunks/$part"; done < parts > PDF-Stamp-Tool.exe
+          echo '79ba6cf0876ed2db67bcfd6ec5d4f506a613a7a30b8732db5895b47ef4db79c2  PDF-Stamp-Tool.exe' | sha256sum -c -
+          gh release upload v1.0.0 PDF-Stamp-Tool.exe -R "$GITHUB_REPOSITORY"
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/481370737" -f name='PDF 盖章工具 · 无内置公章版' -f body='请删除所有旧版程序及副本。新版不含印章图片，须手动选择经授权的 PNG。每次落章均需确认，右键可删除。' --silent
+          curl -fsSL --retry 3 'https://github.com/xiyuehu34-coder/pdf-stamp-tool/releases/download/v1.0.0/PDF-Stamp-Tool.exe' -o check.exe
+          cmp check.exe PDF-Stamp-Tool.exe
